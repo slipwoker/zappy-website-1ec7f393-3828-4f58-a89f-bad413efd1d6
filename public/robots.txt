@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://-1ec7f393.zappy5.app/sitemap.xml

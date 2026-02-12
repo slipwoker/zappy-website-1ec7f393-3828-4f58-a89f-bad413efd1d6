@@ -1,0 +1,602 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>מניפסט - תורה ישראלית - לכתחילה</title>
+  <meta name="description" content="מניפסט - תורה ישראלית - לכתחילה provides professional תרבות ותורה services. Specializing in תורה ישראלית - לכתחילה.">
+  <meta name="keywords" content="תורה ישראלית - לכתחילה, תורה ישראלית לכתחילה, תורה ישראלית לכתחילה, מה זה תורה ישראלית">
+  <meta name="robots" content="index, follow">
+  
+  <meta property="og:title" content="מניפסט - תורה ישראלית - לכתחילה">
+  <meta property="og:description" content="מניפסט - תורה ישראלית - לכתחילה provides professional תרבות ותורה services. Specializing in תורה ישראלית - לכתחילה.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="he_IL">
+  
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="מניפסט - תורה ישראלית - לכתחילה">
+  <meta name="twitter:description" content="מניפסט - תורה ישראלית - לכתחילה provides professional תרבות ותורה services. Specializing in תורה ישראלית - לכתחילה.">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48x48.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192x192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon-512x512.png">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <!-- Cookie Consent -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3/dist/cookieconsent.css" />
+    <script src="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3/dist/cookieconsent.umd.js"></script>
+    <!-- Mickidum Accessibility Toolbar -->
+    <script src="https://cdn.jsdelivr.net/gh/mickidum/acc_toolbar/acctoolbar/acctoolbar.min.js"></script>
+<!-- Zappy Analytics -->
+<script>
+(function() {
+  'use strict';
+  
+  // Configuration
+  var config = {
+    websiteId: '1ec7f393-3828-4f58-a89f-bad413efd1d6',
+    apiUrl: 'https://api.zappy5.com/api/analytics/track',
+    sessionDuration: 30 * 60 * 1000, // 30 minutes
+    visitorDuration: 30 * 24 * 60 * 60 * 1000, // 30 days
+    trackPageViews: true,
+    trackClicks: true,
+    trackFormSubmissions: true
+  };
+  
+  // Generate or retrieve persistent visitor ID (30 days)
+  function getVisitorId() {
+    var visitorKey = 'zappy_visitor_' + config.websiteId;
+    var visitor = null;
+    
+    try {
+      visitor = localStorage.getItem(visitorKey);
+      if (visitor) {
+        var visitorData = JSON.parse(visitor);
+        var now = Date.now();
+        
+        // Check if visitor ID is still valid (30 days)
+        if (now - visitorData.created < config.visitorDuration) {
+          // Update last seen timestamp
+          visitorData.lastSeen = now;
+          localStorage.setItem(visitorKey, JSON.stringify(visitorData));
+          return visitorData.id;
+        }
+      }
+    } catch (e) {
+      console.warn('Zappy Analytics: LocalStorage not available');
+    }
+    
+    // Generate new visitor ID
+    var newVisitorId = 'zv_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+    
+    try {
+      localStorage.setItem(visitorKey, JSON.stringify({
+        id: newVisitorId,
+        created: Date.now(),
+        lastSeen: Date.now()
+      }));
+    } catch (e) {
+      // Continue without local storage
+    }
+    
+    return newVisitorId;
+  }
+  
+  // Generate or retrieve session ID (30 minutes)
+  function getSessionId() {
+    var sessionKey = 'zappy_session_' + config.websiteId;
+    var session = null;
+    
+    try {
+      session = sessionStorage.getItem(sessionKey);
+      if (session) {
+        var sessionData = JSON.parse(session);
+        var now = Date.now();
+        
+        // Check if session is still valid
+        if (now - sessionData.timestamp < config.sessionDuration) {
+          // Update timestamp
+          sessionData.timestamp = now;
+          sessionStorage.setItem(sessionKey, JSON.stringify(sessionData));
+          return sessionData.id;
+        }
+      }
+    } catch (e) {
+      console.warn('Zappy Analytics: SessionStorage not available');
+    }
+    
+    // Generate new session ID
+    var newSessionId = 'zs_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+    
+    try {
+      sessionStorage.setItem(sessionKey, JSON.stringify({
+        id: newSessionId,
+        timestamp: Date.now()
+      }));
+    } catch (e) {
+      // Continue without session storage
+    }
+    
+    return newSessionId;
+  }
+  
+  var visitorId = getVisitorId();
+  var sessionId = getSessionId();
+  
+  // Track an event
+  function trackEvent(eventType, data) {
+    data = data || {};
+    
+    var eventData = {
+      website_id: config.websiteId,
+      event_type: eventType,
+      page_path: window.location.pathname,
+      referrer: document.referrer || 'direct',
+      visitor_id: visitorId,
+      session_id: sessionId,
+      metadata: data
+    };
+    
+    // Use sendBeacon if available (better for page unload events)
+    if (navigator.sendBeacon) {
+      var blob = new Blob([JSON.stringify(eventData)], { type: 'application/json' });
+      navigator.sendBeacon(config.apiUrl, blob);
+    } else {
+      // Fallback to fetch
+      fetch(config.apiUrl, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(eventData),
+        keepalive: true
+      }).catch(function(error) {
+        console.warn('Zappy Analytics: Failed to track event', error);
+      });
+    }
+  }
+  
+  // Track page view
+  if (config.trackPageViews) {
+    trackEvent('pageview', {
+      title: document.title,
+      url: window.location.href
+    });
+  }
+  
+  // Track clicks on important elements
+  if (config.trackClicks) {
+    document.addEventListener('click', function(e) {
+      var target = e.target;
+      
+      // Track button clicks (counted as actions)
+      if (target.tagName === 'BUTTON' || target.closest('button')) {
+        var button = target.tagName === 'BUTTON' ? target : target.closest('button');
+        trackEvent('click', {
+          element: 'button',
+          text: button.textContent.trim().substring(0, 100),
+          id: button.id || null,
+          class: button.className || null
+        });
+      }
+      
+      // Track link clicks (navigation - not counted as actions)
+      else if (target.tagName === 'A' || target.closest('a')) {
+        var link = target.tagName === 'A' ? target : target.closest('a');
+        trackEvent('navigation', {
+          element: 'link',
+          text: link.textContent.trim().substring(0, 100),
+          href: link.href,
+          external: link.hostname !== window.location.hostname
+        });
+      }
+    }, true);
+  }
+  
+  // Track form submissions
+  if (config.trackFormSubmissions) {
+    document.addEventListener('submit', function(e) {
+      var form = e.target;
+      
+      trackEvent('form_submit', {
+        form_id: form.id || null,
+        form_name: form.name || null,
+        form_action: form.action || null,
+        form_method: form.method || 'GET'
+      });
+    }, true);
+  }
+  
+  // Track time on page (send on page unload)
+  var pageLoadTime = Date.now();
+  
+  window.addEventListener('beforeunload', function() {
+    var timeOnPage = Math.floor((Date.now() - pageLoadTime) / 1000); // in seconds
+    
+    trackEvent('page_unload', {
+      time_on_page: timeOnPage,
+      page_path: window.location.pathname
+    });
+  });
+  
+  // Expose tracking function globally for custom events
+  window.zappyAnalytics = {
+    track: trackEvent,
+    getVisitorId: function() { return visitorId; },
+    getSessionId: function() { return sessionId; }
+  };
+  
+})();
+</script>
+<!-- End Zappy Analytics -->
+
+    <style id="zappy-dropdown-submenu-styles">
+      /* ========== DESKTOP DROPDOWN SUBMENU STYLES ========== */
+      /* Base styles for dropdown submenus - parent must be positioned */
+      .nav-menu li:has(.sub-menu), nav li:has(.sub-menu), .navbar li:has(.sub-menu), #navMenu li:has(.sub-menu) { position: relative; }
+      /* Submenu base - hidden by default */
+      .nav-menu .sub-menu, nav .sub-menu, .navbar .sub-menu, #navMenu .sub-menu { display: block !important; position: absolute !important; top: 100%; left: 0; min-width: 220px; background: white; border-radius: 8px; box-shadow: 0 8px 25px rgba(0,0,0,0.15); padding: 8px 0; opacity: 0; visibility: hidden; transform: translateY(10px); transition: all 0.3s ease; z-index: 1000; list-style: none; pointer-events: none; }
+      /* CRITICAL: Desktop hover styles to show dropdown */
+      .nav-menu li:hover > .sub-menu, nav li:hover > .sub-menu, .navbar li:hover > .sub-menu, #navMenu li:hover > .sub-menu { opacity: 1 !important; visibility: visible !important; transform: translateY(0) !important; pointer-events: auto !important; }
+      /* Submenu item styling */
+      .sub-menu li { list-style: none; margin: 0; padding: 0; }
+      .sub-menu a { display: block !important; padding: 10px 16px !important; color: #333 !important; font-weight: 500; text-decoration: none; white-space: nowrap; transition: background-color 0.2s; }
+      .sub-menu a:hover { background-color: #f5f5f5; }
+      /* RTL (Hebrew/Arabic) dropdown positioning */
+      [dir="rtl"] .nav-menu .sub-menu, [dir="rtl"] nav .sub-menu, [dir="rtl"] .navbar .sub-menu, html[lang="he"] .nav-menu .sub-menu, html[lang="he"] nav .sub-menu, html[lang="he"] .navbar .sub-menu, html[lang="ar"] .nav-menu .sub-menu, html[lang="ar"] nav .sub-menu, html[lang="ar"] .navbar .sub-menu { left: auto !important; right: 0 !important; }
+      /* Hide empty dropdown menus */
+      .sub-menu:empty, .sub-menu:not(:has(li:not(.zappy-hidden-menu-item))), .sub-menu:not(:has(li)) { display: none !important; opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
+      /* Desktop: show submenu on Menu Group hover */
+      li:has(.menu-group-title):hover > .sub-menu { opacity: 1 !important; visibility: visible !important; transform: translateY(0) !important; pointer-events: auto !important; }
+      /* Menu Group title styling */
+      .nav-menu > li > .menu-group-title, #navMenu > li > .menu-group-title { display: inline-block; padding: 0.5rem 1rem; cursor: default; user-select: none; }
+      
+      /* ========== MOBILE SUBMENU STYLES ========== */
+      @media (max-width: 768px) {
+        .nav-menu .sub-menu, nav .sub-menu, .navbar .sub-menu, #navMenu .sub-menu { position: static !important; transform: none !important; box-shadow: none !important; background: transparent !important; max-height: 0; overflow: hidden; opacity: 0; visibility: hidden; transition: max-height 0.3s ease, opacity 0.3s ease; padding: 0 !important; border-radius: 0 !important; }
+        .sub-menu.mobile-expanded { max-height: 500px !important; opacity: 1 !important; visibility: visible !important; padding: 8px 0 8px 16px !important; }
+        [dir="rtl"] .sub-menu.mobile-expanded, html[lang="he"] .sub-menu.mobile-expanded { padding: 8px 16px 8px 0 !important; }
+        /* Disable hover behavior on mobile */
+        .nav-menu li:hover > .sub-menu, nav li:hover > .sub-menu, .navbar li:hover > .sub-menu, #navMenu li:hover > .sub-menu { opacity: 0; visibility: hidden; pointer-events: none; }
+        .nav-menu li > .sub-menu.mobile-expanded, nav li > .sub-menu.mobile-expanded, .navbar li > .sub-menu.mobile-expanded, #navMenu li > .sub-menu.mobile-expanded { opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; }
+        .nav-menu li:has(.sub-menu), nav li:has(.sub-menu), .navbar li:has(.sub-menu), #navMenu li:has(.sub-menu) { display: flex !important; flex-wrap: wrap !important; align-items: center !important; }
+        .nav-menu li:has(.sub-menu) > a, nav li:has(.sub-menu) > a, .navbar li:has(.sub-menu) > a, #navMenu li:has(.sub-menu) > a { flex: 1 !important; }
+        .nav-menu li:has(.sub-menu) > a [class*="chevron"], .nav-menu li:has(.sub-menu) > a [class*="arrow"], .nav-menu li:has(.sub-menu) > a .fa-chevron-down, .nav-menu li:has(.sub-menu) > a .fa-angle-down, nav li:has(.sub-menu) > a [class*="chevron"], nav li:has(.sub-menu) > a [class*="arrow"], #navMenu li:has(.sub-menu) > a [class*="chevron"], #navMenu li:has(.sub-menu) > a [class*="arrow"] { display: none !important; visibility: hidden !important; }
+        .mobile-submenu-toggle { display: flex !important; align-items: center !important; justify-content: center !important; width: 44px !important; height: 44px !important; background: transparent !important; border: none !important; cursor: pointer !important; }
+        .mobile-submenu-toggle::after { content: '' !important; width: 0 !important; height: 0 !important; border-left: 6px solid transparent !important; border-right: 6px solid transparent !important; border-top: 7px solid currentColor !important; transition: transform 0.3s ease !important; }
+        .mobile-submenu-toggle.expanded::after { transform: rotate(180deg) !important; }
+        .nav-menu li:has(.sub-menu) > .sub-menu, nav li:has(.sub-menu) > .sub-menu { flex-basis: 100% !important; width: 100% !important; }
+        .sub-menu a { padding: 10px 0 !important; display: block !important; }
+        .nav-menu li:has(.sub-menu) > .menu-group-title, nav li:has(.sub-menu) > .menu-group-title, .navbar li:has(.sub-menu) > .menu-group-title, #navMenu li:has(.sub-menu) > .menu-group-title { flex: 1 !important; }
+      }
+      @media (min-width: 769px) { .mobile-submenu-toggle { display: none !important; } }
+    </style>
+</head>
+<body>
+  <nav class="navbar" dir="rtl">
+  <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">
+    <svg class="hamburger-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+      <path d="M3 12h18M3 6h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+    </svg>
+    <svg class="close-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" style="display:none;">
+      <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+    </svg>
+  </button>
+  
+  <button class="phone-header-btn" aria-label="Call">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+    </svg>
+  </button>
+  
+  <div class="nav-container">
+    <div class="nav-brand">
+      <a href="/" class="logo-link">
+        <img src="/assets/logo.webp" alt="תורה ישראלית - לכתחילה" class="logo" />
+      </a>
+    </div>
+    
+    <ul class="nav-menu" id="navMenu"><li><a href="/about">אודות</a></li><li><a href="/manifesto">מניפסט</a></li></ul>
+    
+    <div class="nav-cta-container">
+      <a href="/contact" class="nav-cta-btn">צור קשר</a>
+    </div>
+  </div>
+</nav>
+  
+  <main>
+    <section class="manifesto-title-block-section" data-layout-spec="מניפסט-title-block">
+  <div class="manifesto-title-block-container">
+    <h2 class="manifesto-title-block-heading">המניפסט</h2>
+    <p class="manifesto-title-block-intro">זהו מסמך המציג חזון מחודש לתורה ישראלית – גישה שמחזירה את הטקסט המקורי למרכז, משחררת אותו משכבות פרשנות שהצטברו, ומאפשרת לכל קורא לפגוש את המקורות בעצמו. המניפסט מיועד לכל מי שמחפש דרך חדשה להתחבר למורשת, ללא תלות במוסדות מסורתיים. הוא קורא לשינוי תודעתי: מקבלה עיוורת של פרשנות מוכתבת, אל קריאה ישירה, ביקורתית ומעוררת השראה של המקורות עצמם.</p>
+    
+    <blockquote class="manifesto-title-block-pullquote">
+      <p>"תורה ישראלית לכתחילה היא הזמנה לקרוא מחדש, לחשוב מחדש, ולהחזיר את הטקסט המקורי אל מרכז החיים הרוחניים שלנו – ללא מתווכים, ללא מחסומים."</p>
+    </blockquote>
+  </div>
+  
+  <div class="manifesto-title-block-divider-wrapper">
+    <svg data-no-icon-edit="true" aria-hidden="true" viewBox="0 0 1200 40" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,40 L0,20 L580,20 L590,0 L610,0 L620,20 L1200,20 L1200,40 Z" fill="var(--accent)"></path>
+    </svg>
+  </div>
+</section>
+
+<section class="manifest-longform-section" data-layout-spec="מניפסט-longform">
+  <div class="manifest-longform-container">
+    <div class="manifest-longform-intro">
+      <h2 class="manifest-longform-title">המניפסט שלנו: תורה ישראלית לכתחילה</h2>
+      <p class="manifest-longform-lead">אנו מאמינים שהתורה היא נחלת כל ישראל, והיא צריכה להיות נגישה, רלוונטית וחיה בחיי היומיום שלנו. זהו המצע שלנו לגישה ישראלית עכשווית ללימוד תורה ולחיי תרבות יהודית מקורית.</p>
+    </div>
+
+    <div class="manifest-longform-content">
+      <article class="manifest-longform-subsection">
+        <h3 class="manifest-longform-subsection-title">מטרה: תורה כמקור חיים</h3>
+        <p class="manifest-longform-paragraph">אנו רואים בתורה לא רק טקסט קדוש, אלא מקור חכמה חי ונושם שיכול להאיר את דרכנו בעולם המודרני. המטרה שלנו היא להחזיר את התורה למרכז החיים הישראליים, לא כמשהו רחוק או מנותק, אלא כמדריך מעשי לחיים טובים יותר.</p>
+        <p class="manifest-longform-paragraph">אנו מחויבים ללמד תורה בצורה שמכבדת את העומק ההיסטורי והרוחני שלה, תוך שאנו מתאימים אותה לשפה ולמציאות של ימינו. זה אומר לשאול שאלות קשות, לחפש תשובות אמיתיות, ולא לפחד מהמתח שבין מסורת לחידוש.</p>
+        <p class="manifest-longform-paragraph">כל יהודי, ללא קשר לרקע או לרמת הידע, צריך להרגיש שהתורה שייכת לו. אנו פועלים ליצור מרחבי לימוד פתוחים, מכילים ומעוררי השראה, שבהם כל אחד יכול למצוא את מקומו ואת קולו.</p>
+        <p class="manifest-longform-paragraph">המטרה הסופית היא לבנות קהילה של לומדים ומלמדים, שבה התורה היא לא רק נושא לימוד אלא דרך חיים משותפת, שמעצבת את ערכינו, את יחסינו ואת תרומתנו לחברה הישראלית.</p>
+      </article>
+
+      <div class="manifest-longform-callout">
+        <p class="manifest-longform-callout-text">אנו מתחייבים להפוך את התורה לנגישה, רלוונטית וחיה עבור כל יהודי בישראל, תוך כיבוד המסורת והתאמה למציאות המודרנית.</p>
+      </div>
+
+      <article class="manifest-longform-subsection">
+        <h3 class="manifest-longform-subsection-title">שפה ומסורת: גישור בין עולמות</h3>
+        <p class="manifest-longform-paragraph">העברית היא הגשר שלנו בין העבר להווה. אנו מאמינים שללמוד תורה בעברית מודרנית, תוך שימוש במושגים ובשפה שמדברים אל הלב והשכל של הישראלי העכשווי, זה לא פחות מקודש מללמוד בארמית או בלשון חז"ל.</p>
+        <p class="manifest-longform-paragraph">המסורת היהודית עשירה ומגוונת, והיא כוללת קולות רבים ושונים לאורך הדורות. אנו רואים את עצמנו כחלק מהשיח הזה, לא כמי שמבטלים את הקודם אלא כמי שמוסיפים פרק חדש, ישראלי ועכשווי, למסע הארוך של עם ישראל עם תורתו.</p>
+        <p class="manifest-longform-paragraph">אנו מכבדים את המפרשים הקלסיים – רש"י, רמב"ם, מהר"ל ועוד – אך גם מעודדים פרשנות עצמאית ומקורית. כל דור צריך לקרוא את התורה מחדש, למצוא בה משמעויות חדשות ולהתמודד עם השאלות שהוא מעלה.</p>
+      </article>
+
+      <article class="manifest-longform-subsection">
+        <h3 class="manifest-longform-subsection-title">לימוד בחיי היומיום: תורה כדרך חיים</h3>
+        <p class="manifest-longform-paragraph">אנו מאמינים שהתורה צריכה להיות חלק אינטגרלי מהחיים היומיומיים, לא משהו שקורה רק בבית הכנסת או בבית המדרש. זה אומר לימוד קבוע, אפילו קצר, שמתאים לקצב החיים המודרני – עשר דקות בבוקר, שיעור בדרך לעבודה, שיחה על פרשת השבוע ליד שולחן ארוחת הערב.</p>
+        <p class="manifest-longform-paragraph">אנו מעודדים שימוש בטכנולוגיה כדי להנגיש את התורה: אפליקציות, פודקאסטים, סרטונים קצרים, קבוצות לימוד מקוונות. המטרה היא להפוך את התורה לזמינה בכל מקום ובכל זמן, כך שכל אחד יוכל ללמוד בקצב שלו ובצורה שמתאימה לו.</p>
+        <p class="manifest-longform-paragraph">לימוד תורה הוא לא רק עיון אינטלקטואלי, אלא גם תרגול מעשי. אנו מחפשים דרכים ליישם את הערכים והחכמה של התורה בחיים האישיים, המשפחתיים והקהילתיים שלנו – בצדק חברתי, בחסד, בכבוד הדדי ובאחריות סביבתית.</p>
+      </article>
+
+      <div class="manifest-longform-callout">
+        <p class="manifest-longform-callout-text">אנו מתחייבים להפוך את לימוד התורה לחלק טבעי וזמין מהחיים היומיומיים, באמצעות טכנולוגיה מודרנית ושיטות לימוד גמישות.</p>
+      </div>
+
+      <article class="manifest-longform-subsection">
+        <h3 class="manifest-longform-subsection-title">אחריות קהילתית: תורה ככוח לשינוי חברתי</h3>
+        <p class="manifest-longform-paragraph">התורה אינה רק עניין אישי, אלא גם קהילתי וחברתי. אנו מאמינים שלימוד תורה צריך להוביל לפעולה – לעשייה למען הזולת, למען הקהילה ולמען החברה הישראלית כולה.</p>
+        <p class="manifest-longform-paragraph">אנו רואים בתורה מקור השראה לערכים של צדק, חסד, שוויון וכבוד האדם. אלו לא רק רעיונות מופשטים, אלא קריאה לפעולה – להתנדב, לתמוך בנזקקים, לקדם שלום ואחווה, ולבנות חברה צודקת ומכילה יותר.</p>
+        <p class="manifest-longform-paragraph">הקהילה שלנו היא קהילה של לומדים ועושים. אנו מעודדים כל חבר לקחת חלק פעיל בחיי הקהילה, ללמד אחרים, לארגן שיעורים, להקים חוגי לימוד ולהוביל יזמויות חברתיות שמבוססות על ערכי התורה.</p>
+        <p class="manifest-longform-paragraph">אנו מחויבים לשיתוף פעולה עם קהילות אחרות, דתיות וחילוניות כאחד, כדי ליצור רשת רחבה של לימוד תורה ופעולה חברתית בישראל. התורה היא נחלת כולנו, והיא צריכה לאחד ולא לפלג.</p>
+      </article>
+
+      <article class="manifest-longform-subsection">
+        <h3 class="manifest-longform-subsection-title">מחלוקת בכבוד: חופש מחשבה ודיון פתוח</h3>
+        <p class="manifest-longform-paragraph">אנו מאמינים שמחלוקת לשם שמיים היא לא רק מותרת, אלא רצויה. המסורת היהודית עצמה בנויה על דיונים, ויכוחים ופרשנויות שונות. אנו מעודדים כל אחד לשאול, לערער, להביע דעות שונות ולהתווכח בכבוד.</p>
+        <p class="manifest-longform-paragraph">דיון פתוח ואינטלקטואלי הוא הלב של לימוד תורה. אנו יוצרים מרחבים בטוחים שבהם כל שאלה לגיטימית, כל דעה נשמעת, וכל אדם מורגש מוערך. המטרה היא לא להגיע לקונצנזוס מוחלט, אלא להעמיק את ההבנה ולהרחיב את האופקים.</p>
+        <p class="manifest-longform-paragraph">אנו דוחים כל צורה של קנאות, כפייה או הדרה. התורה היא עץ חיים למחזיקים בה, ואנו רוצים שכל אחד ימצא את הדרך שלו להחזיק בה – בין אם זה דרך לימוד מעמיק, פעולה חברתית, יצירה אמנותית או חיים רוחניים אישיים.</p>
+      </article>
+
+      <div class="manifest-longform-callout">
+        <p class="manifest-longform-callout-text">אנו מתחייבים לקדם דיון פתוח, מכבד ומעשיר, שבו כל קול נשמע וכל מחלוקת היא הזדמנות ללמידה והעמקה.</p>
+      </div>
+
+      <article class="manifest-longform-subsection">
+        <h3 class="manifest-longform-subsection-title">מחויבות מעשית: מעבר למילים</h3>
+        <p class="manifest-longform-paragraph">המניפסט הזה הוא לא רק הצהרת כוונות, אלא מחויבות מעשית. אנו מתחייבים לפעול בכל יום להגשמת החזון שלנו: לפתח תכנים איכותיים, לארגן שיעורים ומפגשים, לבנות קהילה חיה ותומכת, ולהנגיש את התורה לכל מי שמחפש אותה.</p>
+        <p class="manifest-longform-paragraph">אנו מתחייבים לשקיפות ולאחריות. כל פעולה שאנו עושים תהיה פתוחה לביקורת ולשיפור. אנו נקשיב למשוב, נתאים את עצמנו לצרכים המשתנים של הקהילה, ונשאף תמיד להיות טובים יותר.</p>
+        <p class="manifest-longform-paragraph">אנו מתחייבים להשקיע במורים ובמחנכים איכותיים, שיודעים לא רק ללמד תורה אלא גם להעביר את האהבה והתשוקה אליה. אנו נפתח תכניות הכשרה, נעניק מלגות ונתמוך בכל מי שרוצה להקדיש את עצמו להוראת תורה בדרך הישראלית החדשה.</p>
+        <p class="manifest-longform-paragraph">אנו מתחייבים לשיתוף פעולה עם מוסדות חינוך, ארגונים חברתיים ורשויות מקומיות, כדי להביא את התורה למקומות שבהם היא עדיין לא הגיעה – לבתי ספר, לקהילות מרוחקות, לאוכלוסיות מוחלשות ולכל מי שמחפש משמעות רוחנית ותרבותית בחייו.</p>
+      </article>
+
+      <article class="manifest-longform-subsection">
+        <h3 class="manifest-longform-subsection-title">הזמנה להצטרף: תורה ישראלית לכתחילה</h3>
+        <p class="manifest-longform-paragraph">זהו המניפסט שלנו, אבל הוא לא שלנו לבד. הוא שייך לכל מי שמאמין שהתורה היא נחלת כולנו, שהיא יכולה להיות רלוונטית וחיה, ושהיא צריכה להיות במרכז החיים הישראליים.</p>
+        <p class="manifest-longform-paragraph">אנו מזמינים אותך להצטרף אלינו – ללמוד, ללמד, לשאול, להתווכח, ליצור ולפעול. אין דרך אחת נכונה ללמוד תורה, ואין קול אחד שצריך להישמע. כל אחד מאיתנו מביא משהו ייחודי, וביחד אנחנו יוצרים פסיפס עשיר ומגוון של תורה ישראלית.</p>
+        <p class="manifest-longform-paragraph">בואו נבנה ביחד קהילה של לומדים, מורים, חושבים ועושים. בואו נחזיר את התורה למרכז החיים שלנו, לא כמשהו ישן ומנותק, אלא כמקור חכמה חי, רלוונטי ומעורר השראה לדורנו ולדורות הבאים.</p>
+        <p class="manifest-longform-paragraph">תורה ישראלית לכתחילה – זה לא רק שם, זה חזון. חזון של תורה שהיא ישראלית במהותה, עכשווית בשפתה, ומחויבת לערכים של צדק, חסד ואחריות. בואו נגשים את החזון הזה ביחד.</p>
+      </article>
+    </div>
+  </div>
+
+  <div class="manifest-longform-divider-wrapper">
+    <svg data-no-icon-edit="true" aria-hidden="true" viewBox="0 0 1200 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="manifest-gradient" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" style="stop-color:#fbf7f1;stop-opacity:1"></stop>
+          <stop offset="100%" style="stop-color:#f2ece3;stop-opacity:1"></stop>
+        </linearGradient>
+      </defs>
+      <path d="M0,60 L0,0 L1200,0 L1200,60 Z" fill="url(#manifest-gradient)"></path>
+    </svg>
+  </div>
+</section>
+
+<section class="manifest-quotes-grid-section" data-layout-spec="מניפסט-quotes-grid">
+  <div class="manifest-quotes-grid-container">
+    <div class="manifest-quotes-grid-header">
+      <h2>שורות מרכזיות לשיתוף</h2>
+      <p>ציטוטים נבחרים מתוך המניפסט, המבטאים את הליבה של התורה הישראלית לכתחילה</p>
+    </div>
+    
+    <div class="manifest-quotes-grid-cards">
+      <div class="manifest-quote-card">
+        <p class="manifest-quote-text">"התורה הישראלית אינה מנותקת מהמציאות – היא צומחת ממנה, מדברת אליה, ומכוונת אותה לעבר האידיאל"</p>
+        <p class="manifest-quote-attribution">על הקשר בין התורה לחיים המעשיים</p>
+      </div>
+      
+      <div class="manifest-quote-card">
+        <p class="manifest-quote-text">"לכתחילה פירושו לא להסתפק בפשרות, אלא לשאוף מראש למצוינות ולשלמות ערכית"</p>
+        <p class="manifest-quote-attribution">על העיקרון המנחה של גישת לכתחילה</p>
+      </div>
+      
+      <div class="manifest-quote-card">
+        <p class="manifest-quote-text">"אין זו תורה של גלות המסתגלת למציאות זרה, אלא תורה ריבונית הבונה מציאות ישראלית מקורית"</p>
+        <p class="manifest-quote-attribution">על הזהות הישראלית העצמאית של התורה</p>
+      </div>
+      
+      <div class="manifest-quote-card">
+        <p class="manifest-quote-text">"כל דור נדרש לחדש את התורה מתוך התמודדות עם השאלות והאתגרים שלו, תוך נאמנות למקורות"</p>
+        <p class="manifest-quote-attribution">על החידוש התורני הדורי והמתמשך</p>
+      </div>
+    </div>
+  </div>
+  
+  <div class="manifest-quotes-divider-wrapper">
+    <svg data-no-icon-edit="true" aria-hidden="true" viewBox="0 0 1200 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,60 L0,30 Q300,25 600,10 T1200,30 L1200,60 Z" fill="var(--accent)" opacity="0.3"></path>
+    </svg>
+  </div>
+</section>
+
+<section class="manifest-download-section" data-layout-spec="מניפסט-download">
+  <div class="manifest-download-container">
+    <h2 class="manifest-download-heading">קבלו עותק למשמרת</h2>
+    <p class="manifest-download-text">אנו מזמינים אתכם להוריד גרסה להדפסה ולשתף אותה בקהילתכם. המניפסט הזה נכתב כדי לעורר שיח ולהניע לפעולה – העבירו אותו הלאה.</p>
+    <div class="manifest-download-buttons">
+      <a href="/assets/manifesto.pdf" class="manifest-download-btn manifest-download-btn-primary" download="">
+        <svg data-element-type="icon" data-icon-type="svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+        <span>הורידו PDF</span>
+      </a>
+      <a href="/contact" class="manifest-download-btn manifest-download-btn-secondary">
+        <svg data-element-type="icon" data-icon-type="svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+        </svg>
+        <span>שוחחו איתנו</span>
+      </a>
+    </div>
+  </div>
+</section>
+  </main>
+  
+  <footer class="site-footer">
+  <div class="footer-container">
+    <div class="footer-grid">
+      <div class="footer-section footer-about">
+        <img src="/assets/logo.webp" alt="תורה ישראלית - לכתחילה" class="logo" />
+        <p class="footer-description">מרכז לתורה ותרבות ישראלית, משלב מסורת עם חדשנות לחיים יהודיים בני זמננו.</p>
+      </div>
+      
+      <div class="footer-section footer-links">
+        <h3 class="footer-title">קישורים מהירים</h3>
+        <ul class="footer-nav">
+          <li><a href="/about">אודות</a></li>
+          <li><a href="/manifesto">מניפסט</a></li>
+          <li><a href="/contact">צור קשר</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-section footer-contact">
+        <h3 class="footer-title">יצירת קשר</h3>
+        <ul class="contact-list">
+          <li>
+            <i class="fas fa-envelope"></i>
+            <a href="mailto:[business_email]">[business_email]</a>
+          </li>
+          <li>
+            <i class="fas fa-phone"></i>
+            <a href="tel:[business_phone]">[business_phone]</a>
+          </li>
+          <li><a href="/"><i class="fas fa-map-marker-alt"></i>
+            <span>[business_address]</span></a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-section footer-social">
+        <h3 class="footer-title">עקבו אחרינו</h3>
+        <div class="social-links">
+          <a href="[facebook_handle]" aria-label="Facebook" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-facebook-f"></i>
+          </a>
+          <a href="[instagram_handle]" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-instagram"></i>
+          </a>
+          <a href="[whatsapp_handle]" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-whatsapp"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <div class="footer-legal">
+        <a href="/privacy">מדיניות פרטיות</a>
+        <span class="separator">|</span>
+        <a href="/terms">תנאים והגבלות</a>
+        <span class="separator">|</span>
+        <a href="/accessibility">הצהרת נגישות</a>
+      </div>
+      <div class="footer-copyright">
+        <p>© 2026 תורה ישראלית - לכתחילה. כל הזכויות שמורות.</p>
+      </div>
+      <div class="footer-attribution">
+        <a href="https://zappy5.com" target="_blank" class="zappy-attribution" rel="noopener noreferrer">Generated by Zappy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+  
+  <a href="https://wa.me/[whatsapp_handle]" class="whatsapp-float" aria-label="WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+  
+  <script src="/script.js"></script>
+
+    <div data-integration="accessibility:toolbar"></div>
+
+    <script id="zappy-mobile-submenu-script">
+    (function() {
+      function initMobileSubmenuToggles() {
+        if (window.innerWidth > 768) {
+          document.querySelectorAll('.mobile-submenu-toggle').forEach(function(btn) { btn.remove(); });
+          document.querySelectorAll('.sub-menu.mobile-expanded').forEach(function(menu) { menu.classList.remove('mobile-expanded'); });
+          return;
+        }
+        var items = document.querySelectorAll('.nav-menu li:has(.sub-menu), nav li:has(.sub-menu), .navbar li:has(.sub-menu), #navMenu li:has(.sub-menu)');
+        items.forEach(function(li) {
+          if (li.querySelector('.mobile-submenu-toggle')) return;
+          var submenu = li.querySelector('.sub-menu');
+          var parentLink = li.querySelector(':scope > a');
+          if (!submenu || !parentLink) return;
+          var toggleBtn = document.createElement('button');
+          toggleBtn.className = 'mobile-submenu-toggle';
+          toggleBtn.setAttribute('aria-label', 'Toggle submenu');
+          toggleBtn.setAttribute('type', 'button');
+          parentLink.insertAdjacentElement('afterend', toggleBtn);
+          toggleBtn.addEventListener('click', function(e) {
+            e.preventDefault(); e.stopPropagation();
+            document.querySelectorAll('.sub-menu.mobile-expanded').forEach(function(menu) {
+              if (menu !== submenu) { menu.classList.remove('mobile-expanded'); var t = menu.parentElement.querySelector('.mobile-submenu-toggle'); if(t) t.classList.remove('expanded'); }
+            });
+            submenu.classList.toggle('mobile-expanded');
+            toggleBtn.classList.toggle('expanded');
+          });
+        });
+      }
+      if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', initMobileSubmenuToggles); }
+      else { initMobileSubmenuToggles(); }
+      var resizeTimer; window.addEventListener('resize', function() { clearTimeout(resizeTimer); resizeTimer = setTimeout(initMobileSubmenuToggles, 250); });
+      // Re-initialize when mobile menu becomes visible (MutationObserver)
+      var observer = new MutationObserver(function(mutations) {
+        mutations.forEach(function(mutation) {
+          if (mutation.type === 'attributes') {
+            var target = mutation.target;
+            if (target.classList && (target.classList.contains('active') || target.classList.contains('open'))) {
+              setTimeout(initMobileSubmenuToggles, 100);
+            }
+          }
+        });
+      });
+      setTimeout(function() {
+        document.querySelectorAll('.mobile-menu, .nav-menu, #navMenu, nav').forEach(function(menu) {
+          observer.observe(menu, { attributes: true, attributeFilter: ['class', 'style'] });
+        });
+      }, 500);
+    })();
+    </script>
+</body></html>
